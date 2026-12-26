@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int main() {
+    char line[100];
+    int a, b, c, t;
+    fgets(line, sizeof(line), stdin);
+    int n = sscanf(line, "%d %d %d", &a, &b, &c);
+
+    if (n == 2) {
+        if ( a > b) {t = a; a = b; b = t; }
+        printf("%d %d\n", a, b);
+    } else if (n == 3) {
+        if (a > b) {t = a; a = b; b = t; }
+        if (a > c) {t = a; a = c; c = t; }
+        if (b > c) {t = b; b = c; c = t; }
+        printf("%d %d %d\n", a, b, c);
+    }
+    return 0;
+}
